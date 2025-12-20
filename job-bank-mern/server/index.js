@@ -22,3 +22,8 @@ app.use('/api/jobs', require('./routes/jobs'));
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
+
+
+// Avantik thakur (thakuravantik5@gmail.com)
+// Jaypee University of Information Technology
+// 221030161
