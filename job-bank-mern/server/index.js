@@ -12,7 +12,10 @@ const app = express();
 
 // Middleware
 app.use(express.json());
-app.use(cors());
+app.use(cors({
+    origin: [process.env.FRONTEND_URL || 'http://localhost:5173', 'http://localhost:5000', 'http://localhost:3000'],
+    credentials: true
+}));
 
 // Define Routes
 app.use('/api/auth', require('./routes/auth'));

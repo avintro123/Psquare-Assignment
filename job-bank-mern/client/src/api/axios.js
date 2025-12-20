@@ -1,14 +1,12 @@
 import axios from 'axios';
 
-const api = axios.create({
-    baseURL: 'http://localhost:5000/api',
-    headers: {
-        'Content-Type': 'application/json'
-    }
+const instance = axios.create({
+    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+    withCredentials: true
 });
 
 // Add a request interceptor to attach the token if it exists
-api.interceptors.request.use(
+instance.interceptors.request.use(
     config => {
         const token = localStorage.getItem('token');
         if (token) {
@@ -19,4 +17,4 @@ api.interceptors.request.use(
     error => Promise.reject(error)
 );
 
-export default api;
+export default instance;
